@@ -1,6 +1,6 @@
 function Profile(){
     return(
-        <div className="Profile-page" ></div>
+        <div className="Profile-page" >Profile</div>
     )
 }
 
