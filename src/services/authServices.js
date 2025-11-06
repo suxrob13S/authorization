@@ -11,13 +11,21 @@ export async function login(data) {
 
 
 }
-export async function register1(data) {
-    try {
-        const res = await api.post("/auth/register", data)
-        return res.data
-    } catch (err) {
+export async function signup(data){
+    try{
+    const response =await api.post("/auth/register" , data);
+    return response.data;
+    }
+    catch(err){
         return err.response.data
     }
-
-
+}
+export async function userProfile(){
+    try{
+    const response =await api.get("/profile");
+    return response.data;
+    }
+    catch(err){
+        return err.response.data
+    }
 }
