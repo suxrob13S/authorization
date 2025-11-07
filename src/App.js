@@ -6,6 +6,7 @@ import Register from "./pages/Register";
 function App() {
   return (
     <div className="App">
+      
         <Routes>
             <Route path="/" element={<Login></Login>} ></Route>
             <Route path="/register" element={<Register></Register>} ></Route>

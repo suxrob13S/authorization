@@ -1,34 +1,30 @@
 import { useForm } from "react-hook-form"
 import { login } from "../services/authServices"
 import { useState } from "react"
-import { Links,Link } from "react-router-dom"
+import { Links,Link, useNavigate } from "react-router-dom"
 
 function Login() {
 
     const { register, handleSubmit, formState: { errors } } = useForm()
     const [error, setError] = useState(false)
-
+    const navigate = useNavigate()
     async function authLogin(data) {
         const res = await login(data)
         if (res.success) {
             localStorage.setItem("token", res.data.accessToken)
+            navigate("/profile")
         } else {
             setError(true)
         }
     }
     return (
-        <div className="p-10" >
+        <div className=" Login-page p-10 " >
             {
                 error ? <>Xato</> : <></>
             }
-            {/* <form onSubmit={handleSubmit(authLogin())} >
-                <input  {...register("email", { required: "Enter your email addres" })} type="email" placeholder="Enter your email addres" />
-                <input {...register("password", { required: "Enter your valid password" })} type="password" placeholder="Enter your  valid password" />
-                <button type="submit" >Login</button>
-            </form> */}
 
 
-            <section class="bg-gray-50 dark:bg-gray-900">
+            <section style={{width:"50%",opacity:"0.92"}} class="bg-gray-50 p-10 ml-auto mr-auto mt-20 dark:bg-gray-900 rounded-xl">
                 <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 grid lg:grid-cols-2 gap-8 lg:gap-16">
                     <div class="flex flex-col justify-center">
                         <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">We invest in the world’s potential</h1>
